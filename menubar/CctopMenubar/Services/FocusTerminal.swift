@@ -25,6 +25,8 @@ func focusTerminal(session: Session) {
         }
     } else if let name = hostApp.activationName, activateAppByName(name) {
         // activated successfully
+    } else if let bundleID = hostApp.bundleID, activateAppByBundleID(bundleID) {
+        // activated by bundle ID
     } else {
         NSWorkspace.shared.open(URL(fileURLWithPath: session.projectPath))
     }

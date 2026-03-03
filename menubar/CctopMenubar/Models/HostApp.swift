@@ -10,6 +10,7 @@ enum HostApp {
     case iterm2
     case warp
     case terminal
+    case ghostty
     case jetbrains
     case unknown
 
@@ -25,6 +26,7 @@ enum HostApp {
         if lower.contains("code") { return .vscode }
         if lower.contains("iterm") { return .iterm2 }
         if lower.contains("warp") { return .warp }
+        if lower.contains("ghostty") { return .ghostty }
         if lower.contains("jetbrains") { return .jetbrains }
         if lower.contains("terminal") { return .terminal }
         return .unknown
@@ -39,6 +41,7 @@ enum HostApp {
         case .iterm2: return "com.googlecode.iterm2"
         case .warp: return "dev.warp.Warp-Stable"
         case .terminal: return "com.apple.Terminal"
+        case .ghostty: return "com.mitchellh.ghostty"
         case .jetbrains: return nil  // varies per IDE; handled via terminal.program
         case .unknown: return nil
         }
@@ -54,6 +57,7 @@ enum HostApp {
         case .iterm2: return "iterm2"
         case .warp: return "warp"
         case .terminal: return "terminal"
+        case .ghostty: return "ghostty"
         case .jetbrains: return nil  // activated by bundle ID in focusTerminal
         case .unknown: return nil
         }
@@ -63,7 +67,7 @@ enum HostApp {
         switch self {
         case .vscode, .cursor, .windsurf, .zed:
             return "chevron.left.forwardslash.chevron.right"
-        case .iterm2, .warp, .terminal, .jetbrains, .unknown:
+        case .iterm2, .warp, .terminal, .ghostty, .jetbrains, .unknown:
             return "terminal"
         }
     }
@@ -72,7 +76,7 @@ enum HostApp {
     var usesWorkspaceFile: Bool {
         switch self {
         case .vscode, .cursor, .windsurf, .zed: return true
-        case .iterm2, .warp, .terminal, .jetbrains, .unknown: return false
+        case .iterm2, .warp, .terminal, .ghostty, .jetbrains, .unknown: return false
         }
     }
 
